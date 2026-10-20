@@ -1,0 +1,112 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.stat-card {
+  background: #19263a;
+  border: 1px solid #304057;
+  border-radius: 16px;
+  padding: 25px;
+  min-height: 120px;
+}
+
+.stat-card span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #a5b4c9;
+  margin-bottom: 14px;
+}
+
+.stat-card strong {
+  font-size: 36px;
+  color: #f5bf54;
+  overflow-wrap: anywhere;
+}
+
+.stat-card .leader-text {
+  font-size: 24px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 18px;
+}
+
+.settings-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.add-team-form {
+  display: flex;
+  gap: 12px;
+}
+
+.add-team-form input {
+  flex: 1;
+}
+
+.team-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.team-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #121e30;
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+
+.team-number {
+  display: grid;
+  place-items: center;
+  background: #334155;
+  border-radius: 8px;
+  min-width: 32px;
+  height: 32px;
+  font-weight: 700;
+}
+
+.team-list-item input {
+  flex: 1;
+}
+
+.delete-button {
+  background: transparent;
+  color: #fb7185;
+  border: 0;
+  font-size: 18px;
+  padding: 8px;
+}
+
+
+@media (max-width: 700px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .stat-card {
+    min-height: 90px;
+    padding: 18px;
+  }
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+  .add-team-form {
+    flex-direction: column;
+  }
+}

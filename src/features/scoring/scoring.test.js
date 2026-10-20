@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { getRoundScore, normalizeGame, toggleAnswer } from './scoring.js'
+import { getRankings, getRoundScore, normalizeGame, toggleAnswer } from './scoring.js'
 
 test('checks add 100 once, unchecks remove 100, and teams and rounds stay independent', () => {
   const team = { id: 'one', answers: {} }
@@ -37,4 +37,19 @@ test('saved checkboxes survive while manual score offsets are removed', () => {
   assert.equal(getRoundScore(game.teams[0], 0, 10), 200)
   assert.equal('scoreOffsets' in game.teams[0], false)
   assert.deepEqual(game.teams[0].answers, saved.teams[0].answers)
+})
+
+test('standings preserve competition ties, alphabetical tie ordering, and active rounds', () => {
+  const teams = [
+    { id: 'a', name: 'Zebra', answers: { 0: [true, true], 1: [true] } },
+    { id: 'b', name: 'Alpha', answers: { 0: [true, true] } },
+    { id: 'c', name: 'Third', answers: { 0: [true] } },
+  ]
+  const game = { teams, rounds: 1, questionsPerRound: 2 }
+  const rankings = getRankings(game)
+  assert.deepEqual(rankings.map((team) => [team.name, team.rank, team.total]), [
+    ['Alpha', 1, 200], ['Zebra', 1, 200], ['Third', 3, 100],
+  ])
+  assert.equal(getRankings({ ...game, rounds: 2 })[0].name, 'Zebra')
+  assert.equal('rank' in teams[0], false)
 })

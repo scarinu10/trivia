@@ -1,0 +1,138 @@
+/* Public leaderboard */
+
+.display-page {
+  min-height: 100vh;
+  padding: 45px;
+  background:
+    radial-gradient(circle at 50% 0%, #243b5c 0%, transparent 45%),
+    #0b1220;
+}
+
+.display-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.display-header h1 {
+  font-size: clamp(32px, 5vw, 68px);
+  margin: 12px 0;
+}
+
+.display-header p {
+  color: #a9b7cb;
+  font-size: 18px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #86efac;
+  background: #174131;
+  padding: 12px 18px;
+  border-radius: 100px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.live-dot {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+
+.display-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #f5bf54;
+  font-weight: 700;
+  margin: 25px 0 35px;
+}
+
+.leaderboard-table-wrapper {
+  background: #172439;
+  border: 1px solid #344156;
+  border-radius: 18px;
+}
+
+.leaderboard-table th {
+  color: #a8b6ca;
+  background: #24334a;
+  padding: 23px;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.leaderboard-table td {
+  padding: 23px;
+  text-align: center;
+  border-bottom: 1px solid #344156;
+  font-size: clamp(15px, 1.5vw, 23px);
+}
+
+.leaderboard-table th:nth-child(2),
+.leaderboard-table .team-name {
+  text-align: left;
+}
+
+.leaderboard-table .team-name {
+  font-weight: 800;
+}
+
+.rank-number {
+  font-weight: 900;
+  font-size: 25px !important;
+}
+
+.first-place {
+  background: #45391f;
+}
+
+.first-place .team-name {
+  color: #ffd36d;
+}
+
+.round-result {
+  color: #cbd5e1;
+}
+
+.total-result {
+  color: #f5bf54;
+  font-weight: 900;
+  font-size: clamp(21px, 2.2vw, 36px) !important;
+}
+
+.display-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 32px 0;
+  color: #a8b6ca;
+}
+
+
+@media (max-width: 700px) {
+  .display-page {
+    padding: 20px 12px;
+  }
+  .display-header,
+  .display-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 14px;
+  }
+}
