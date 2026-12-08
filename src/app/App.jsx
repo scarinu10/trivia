@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import '../styles/App.css'
+import TopicWheelModal from '../features/wheel/TopicWheelModal'
 
 // Separate storage key: your older trivia-night data is not overwritten.
 const STORAGE_KEY = 'trivia-night-round-submit-v1'
@@ -58,6 +59,7 @@ function App() {
   const [teamName, setTeamName] = useState('')
   const [selectedRound, setSelectedRound] = useState(null)
   const [adminTab, setAdminTab] = useState('setup')
+  const [wheelOpen, setWheelOpen] = useState(false)
   const isDisplay = new URLSearchParams(window.location.search).get('view') === 'display'
 
   useEffect(() => {
@@ -213,7 +215,12 @@ function App() {
               After {submittedCount} {submittedCount === 1 ? 'Round' : 'Rounds'}
             </h2>
           </div>
-          <span className="published-tag">PUBLISHED STANDINGS</span>
+          <div className="leaderboard-actions">
+            <button type="button" className="button button-primary" onClick={() => setWheelOpen(true)}>
+              🎡 Open Topic Wheel
+            </button>
+            <span className="published-tag">PUBLISHED STANDINGS</span>
+          </div>
         </header>
         {submittedCount === 0 ? (
           <div className="empty-state big-empty">
@@ -247,6 +254,7 @@ function App() {
             </table>
           </div>
         )}
+        {wheelOpen && <TopicWheelModal onClose={() => setWheelOpen(false)} />}
       </main>
     )
   }
