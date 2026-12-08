@@ -5,7 +5,7 @@ import { emptySlot, landingRotation, REVEAL_MS, SPIN_MS } from './wheel'
 import WheelDisc from './WheelDisc'
 import './wheel.css'
 
-export default function TopicWheelPage() {
+export default function TopicWheelPage({ embedded = false }) {
   const [game] = useStoredGame()
   const { wheel, setWheel, now, setNow, busy, spinning, selected, ready } = useStoredWheel()
   function resize(value) {
@@ -33,9 +33,11 @@ export default function TopicWheelPage() {
     }))
   }
 
+  const Container = embedded ? 'div' : 'main'
+
   return (
-    <main className="admin-page">
-      <PageHeader view="wheel" eventTitle={game.title} />
+    <Container className={embedded ? 'wheel-embedded' : 'admin-page'}>
+      {!embedded && <PageHeader view="wheel" eventTitle={game.title} />}
       <div className="dashboard-content">
         <div className="wheel-layout">
           <section className="card wheel-settings">
@@ -76,6 +78,6 @@ export default function TopicWheelPage() {
           )}
         </section>
       </div>
-    </main>
+    </Container>
   )
 }
