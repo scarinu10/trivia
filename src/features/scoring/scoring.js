@@ -23,3 +23,28 @@ export function toggleAnswer(team, round, question, checked) {
   answers[question] = checked
   return { ...team, answers: { ...team.answers, [round]: answers } }
 }
+
+export function getTotal(team, rounds, questionsPerRound) {
+  return Array.from(
+    { length: rounds },
+    (_, index) => getRoundScore(team, index, questionsPerRound)
+  ).reduce((sum, value) => sum + value, 0)
+}
+
+export function getRankings(game) {
+  const sorted = [...game.teams]
+    .map((team) => ({
+      ...team,
+      total: getTotal(team, game.rounds, game.questionsPerRound),
+    }))
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name))
+
+  return sorted.map((team, index) => ({
+    ...team,
+    rank:
+      index > 0 && team.total === sorted[index - 1].total
+        ? sorted.findIndex((t) => t.total === team.total) + 1
+        : index + 1,
+  }))
+}
+

@@ -1,0 +1,135 @@
+.score-table th,
+.score-table td {
+  padding: 13px;
+  border-bottom: 1px solid #344156;
+  text-align: center;
+}
+
+.score-table th {
+  background: #101a2b;
+  color: #a9b7cb;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.score-table .name-cell,
+.score-table th:nth-child(2) {
+  text-align: left;
+  font-weight: 700;
+}
+
+.score-table .rank-cell {
+  color: #f5bf54;
+  font-weight: 800;
+}
+
+.round-header-button {
+  background: transparent;
+  border: 1px solid #53627a;
+  border-radius: 8px;
+  color: #f5bf54;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.round-header-button:hover,
+.round-header-button[aria-expanded="true"] {
+  background: #344052;
+  border-color: #f5bf54;
+}
+
+.round-header-button:focus-visible,
+.matrix-close:focus-visible {
+  outline: 2px solid #f5bf54;
+  outline-offset: 3px;
+}
+
+.score-entry-stage {
+  display: grid;
+  isolation: isolate;
+}
+
+.score-entry-base,
+.round-matrix {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.round-matrix {
+  z-index: 2;
+  align-self: start;
+  background: #19263a;
+  border: 1px solid #f5bf5480;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 12px 32px #0006;
+  animation: expand-matrix 220ms ease-out;
+}
+
+.matrix-close {
+  background: #26354a;
+  border: 1px solid #475569;
+  border-radius: 9px;
+  color: #fff;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.matrix-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  background: #101a2b;
+  max-width: 240px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 130px;
+}
+
+.matrix-table td {
+  padding: 4px;
+}
+
+.matrix-table thead th:not(:first-child) {
+  text-align: center;
+}
+
+.answer-cell {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.answer-cell:hover {
+  background: #344052;
+}
+
+.answer-cell input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  accent-color: #f5bf54;
+  cursor: pointer;
+}
+
+@keyframes expand-matrix {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .round-matrix { animation: none; }
+}
+
+.total-cell {
+  color: #f5bf54;
+  font-size: 21px;
+  font-weight: 800;
+}
+
